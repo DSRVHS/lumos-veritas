@@ -1,0 +1,28 @@
+{
+  "title": "Lumos Veritas",
+  "tagline": "Истина в каждой строке. Независимая газета волшебного и обычного миров.",
+  "timezone": "Europe/Moscow",
+  "issues": [
+    {
+      "date": "2026-12-05",
+      "title": "Выпуск от 5 декабря 2026 года",
+      "muggle": true,
+      "wizard": true,
+      "partial": false,
+      "status": "published",
+      "path": "archive/2026/12/05/",
+      "muggle_path": "archive/2026/12/05/muggle/",
+      "wizard_path": "archive/2026/12/05/wizard/",
+      "cover": "archive/2026/12/05/wizard/cover.png"
+    },
+    {
+      "date": "2026-11-16",
+      "title": "Выпуск № 320",
+      "muggle": true,
+      "wizard": false,
+      "partial": true,
+      "path": "archive/2026/11/16/"
+    }
+  ]
+}
+

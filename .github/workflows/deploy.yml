@@ -29,10 +29,14 @@ jobs:
         run: |
           mkdir -p public
           unzip -q lumos-veritas-site.zip -d public
+          cp -a site-overlay/. public/
           test -s public/index.html
           test -s public/archive.json
           test -s public/assets/css/site.css
           test -s public/assets/js/calendar.js
+          test -s public/archive/2026/12/05/index.html
+          test -s public/archive/2026/12/05/muggle/index.html
+          test -s public/archive/2026/12/05/wizard/cover.png
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
