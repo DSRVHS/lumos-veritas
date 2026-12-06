@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#351638">
+  <meta name="description" content="Lumos Veritas — ежедневная газета волшебного и обычного миров. Истина в каждой строке.">
+  <title>Lumos Veritas · Ежедневная газета</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <main class="page">
+    <header class="masthead">
+      <div class="head-tools" aria-label="Инструменты">
+        <label class="search-box" aria-label="Поиск"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Поиск…" autocomplete="off"></label>
+        <button class="tool-button" id="show-favorites" aria-label="Показать избранное" title="Избранное">♧</button>
+        <div class="font-controls" aria-label="Размер текста"><button id="font-down" aria-label="Уменьшить шрифт">A−</button><button id="font-up" aria-label="Увеличить шрифт">Aa</button></div>
+        <button class="tool-button" id="theme-toggle" aria-label="Переключить тему" title="День и ночь">☼</button>
+      </div>
+      <div class="masthead-copy">
+        <h1>Lumos Veritas</h1>
+        <p class="slogan">Истина в каждой строке.</p>
+        <p class="subline">Независимая газета волшебного и обычного миров</p>
+      </div>
+    </header>
+    <nav class="nav" aria-label="Главная навигация">
+      <a href="./"><span class="icon">⌂</span>Главная</a>
+      <a href="#archive"><span class="icon">▤</span>Выпуски</a>
+      <a href="#calendar"><span class="icon">▦</span>Календарь</a>
+      <a href="#archive"><span class="icon">▣</span>Архив</a>
+      <a href="#about"><span class="icon">✒</span>О проекте</a>
+    </nav>
+    <div class="content">
+      <div class="date-heading"><div><p>ЕЖЕДНЕВНАЯ ХРОНИКА · EUROPE/MOSCOW</p><h2 id="issue-title">Выпуск дня</h2></div></div>
+      <div class="layout">
+        <aside class="left-column">
+          <section class="panel" id="calendar">
+            <h2 class="panel-kicker"><span class="emblem">▦</span> Календарь выпусков</h2>
+            <div class="calendar-top"><button id="month-prev" aria-label="Предыдущий месяц">‹</button><span id="month-label">Декабрь 2026</span><button id="month-next" aria-label="Следующий месяц">›</button></div>
+            <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="Календарь выпусков"></div>
+            <div class="calendar-legend"><span><i class="legend-dot"></i> Выпуск опубликован</span><span><i class="legend-dot plan"></i> Выпуск запланирован</span></div>
+          </section>
+          <section class="panel">
+            <h2>Фильтры (Маггл)</h2>
+            <div class="filter-list">
+              <label><input type="checkbox" data-topic-filter="Политика">Политика</label>
+              <label><input type="checkbox" data-topic-filter="Наука и технологии">Наука и технологии</label>
+              <label><input type="checkbox" data-topic-filter="Общество">Общество</label>
+              <label><input type="checkbox" data-topic-filter="Культура">Культура</label>
+              <label><input type="checkbox" data-topic-filter="Экология">Экология</label>
+              <label><input type="checkbox" data-topic-filter="Экономика">Экономика</label>
+            </div>
+          </section>
+          <section class="panel">
+            <h2>Быстрые действия</h2>
+            <div class="quick-actions">
+              <button id="quick-favorites">♧ Избранное</button>
+              <button id="print-issue">▣ Печать выпуска</button>
+              <button id="share-issue">⌯ Поделиться</button>
+            </div>
+          </section>
+        </aside>
+        <section class="center-column" aria-label="Свежий выпуск">
+          <div class="feature-layout">
+            <a class="wizard-feature" id="wizard-link" href="archive/2026/12/06/wizard/">
+              <img id="wizard-cover" src="archive/2026/12/06/wizard/cover.png" alt="Обложка волшебного выпуска Lumos Veritas">
+              <div class="wizard-copy"><span class="ribbon">ВОЛШЕБНИК</span><h3>В Астерионе готовят Зимний бал под тремя лунами</h3><p>Все заметки волшебного мира — на отдельной газетной полосе.</p><span class="button-gold">Читать полосу →</span></div>
+            </a>
+            <section class="panel maggle-panel">
+              <div class="maggle-head"><h2>◎ Маггл</h2><a id="muggle-link" href="archive/2026/12/06/muggle/">Все новости →</a></div>
+              <div class="news-list" id="muggle-stories">
+                <article class="news-teaser"><div class="story-thumb"><img src="assets/news-triptych.png" alt="" style="--slide:0"></div><div class="teaser-copy"><span class="category">Азия · безопасность</span><h3>Реко-Дик остановил операции после гибели работников</h3><p>На медно-золотом проекте в Белуджистане приостановлена работа.</p></div></article>
+                <article class="news-teaser"><div class="story-thumb"><img src="assets/news-triptych.png" alt="" style="--slide:1"></div><div class="teaser-copy"><span class="category">Ближний Восток</span><h3>Израиль заявил об ударе по цели в Газе</h3><p>Число жертв сообщает больница Шифа.</p></div></article>
+                <article class="news-teaser"><div class="story-thumb"><img src="assets/news-triptych.png" alt="" style="--slide:2"></div><div class="teaser-copy"><span class="category">Море и безопасность</span><h3>Филиппины сообщили о применении водомёта</h3><p>Манила и Пекин представили разные версии инцидента.</p></div></article>
+              </div>
+              <a class="button-gold read-all" id="muggle-all" href="archive/2026/12/06/muggle/">Читать весь раздел «Маггл» →</a>
+            </section>
+          </div>
+        </section>
+        <aside class="right-column">
+          <section class="panel backdoor-panel">
+            <h2 id="professor-heading"><span class="emblem">✦</span> Заметки профессора Бэкдора</h2>
+            <ol class="backdoor-list" id="backdoor-list">
+              <li>Короткие заметки профессора появятся здесь вместе с выпуском.</li>
+            </ol>
+          </section>
+          <section class="panel about-panel" id="about">
+            <h2><span class="about-seal" aria-hidden="true">LV</span> О проекте</h2>
+            <p><strong>Lumos Veritas</strong> — ежедневная газета на стыке двух миров: важные события обычного мира и истории из волшебной хроники.</p>
+            <a class="about-link" href="#archive">Подробнее о проекте →</a>
+          </section>
+          <section class="panel schedule-panel">
+            <span class="bell" aria-hidden="true">♧</span><div><h2>Не пропустите новый выпуск</h2><p>Ежедневно в 06:00 МСК</p></div><span class="schedule-check" aria-label="Автоматические выпуски">☑</span>
+          </section>
+        </aside>
+      </div>
+      <section class="ticker" aria-label="Новостная лента">
+        <h2>⚡ Новостная лента</h2>
+        <div class="ticker-track"><div class="ticker-inner" id="ticker-inner"><span>Загружаем свежие заметки выпуска…</span></div></div>
+      </section>
+      <section class="archive-strip" id="archive" aria-label="Архив выпусков"><strong>Архив:</strong></section>
+      <footer class="footer">Lumos Veritas · Истина в каждой строке · Ежедневный выпуск в 06:00 по Москве</footer>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="assets/js/calendar.js" defer></script>
+</body>
+</html>

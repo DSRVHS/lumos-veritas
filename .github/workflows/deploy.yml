@@ -25,6 +25,10 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
       - name: Configure Pages
         uses: actions/configure-pages@v5
       - name: Extract site archive
@@ -36,9 +40,24 @@ jobs:
           test -s public/archive.json
           test -s public/assets/css/site.css
           test -s public/assets/js/calendar.js
+      - name: Remove editorial notes from the full archive
+        run: node .github/scripts/sanitize-archive.mjs public/archive
+      - name: Install newspaper renderer
+        run: |
+          npm install --no-save playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Render magical newspaper pages
+        run: node .github/scripts/render-newspapers.mjs public/archive
+      - name: Check published files
+        run: |
           test -s public/archive/2026/12/05/index.html
           test -s public/archive/2026/12/05/muggle/index.html
           test -s public/archive/2026/12/05/wizard/cover.png
+          test -s public/archive/2026/12/05/wizard/newspaper.png
+          test -s public/archive/2026/12/06/index.html
+          test -s public/archive/2026/12/06/muggle/index.html
+          test -s public/archive/2026/12/06/wizard/cover.png
+          test -s public/archive/2026/12/06/wizard/newspaper.png
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -46,4 +65,3 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
-

@@ -13,7 +13,8 @@
       "path": "archive/2026/12/06/",
       "muggle_path": "archive/2026/12/06/muggle/",
       "wizard_path": "archive/2026/12/06/wizard/",
-      "cover": "archive/2026/12/06/wizard/cover.png"
+      "cover": "archive/2026/12/06/wizard/cover.png",
+      "newspaper": "archive/2026/12/06/wizard/newspaper.png"
     },
     {
       "date": "2026-12-05",
@@ -25,7 +26,8 @@
       "path": "archive/2026/12/05/",
       "muggle_path": "archive/2026/12/05/muggle/",
       "wizard_path": "archive/2026/12/05/wizard/",
-      "cover": "archive/2026/12/05/wizard/cover.png"
+      "cover": "archive/2026/12/05/wizard/cover.png",
+      "newspaper": "archive/2026/12/05/wizard/newspaper.png"
     },
     {
       "date": "2026-11-16",
