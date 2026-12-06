@@ -8,6 +8,7 @@
 - workflow: `.github/workflows/deploy.yml`
 - базовые файлы сайта: `lumos-veritas-site.zip`
 - новые выпуски и обновлённый индекс архива: `site-overlay/`
+- ежедневный запуск GitHub Pages deployment: 06:00 МСК
 
 Workflow распаковывает базовый архив, затем накладывает `site-overlay/`. При добавлении выпуска нужно сохранять прежние страницы и все записи `archive.json`.
 
