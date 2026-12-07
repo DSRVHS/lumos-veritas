@@ -1,65 +1,44 @@
 ---
 name: tale-style
-description: Required project skill for every Lumos Veritas wizard newspaper illustration, page layout, and related UI generation.
+description: Required project skill for every Lumos Veritas magical newspaper illustration, page layout, and related UI generation.
 ---
 
 # Tale Style — production skill
 
-Use this skill before every Lumos Veritas magical-edition illustration or newspaper-page generation. Apply the visual system consistently across the cover, full newspaper page, and related UI.
+Use this skill before every Lumos Veritas magical-edition illustration or newspaper-page generation. Apply the visual system consistently across the cover, complete newspaper page, and related UI.
 
-## Reference-review gate
+## Reviewed reference set
 
-The user provided 28 short links, representing 14 unique Pinterest pins. All 14 unique `pin.it` links were attempted with the available web viewer, but that viewer reports them as inaccessible. Therefore the exact Tale Style palette, linework, recurring motifs, and composition are **pending direct visual review**. Do not invent observations or say the references were studied.
+On 2026-12-07, visually reviewed the 42 JPGs the user supplied from the 14 unique Pinterest pins. Several pins contained multiple examples or close variants. The reviewed set includes wizard-newspaper spreads, illustrated broadsheets, medieval manuscripts, alchemical field guides, architectural maps, illuminated initials, and gothic type specimens.
 
-Before approving the reference-derived visual style:
-1. Inspect every unique reference image; repeated links can be deduplicated.
-2. Record palette, paper/material, illustration technique, line weight, framing, ornament, lettering, page density, callouts, marginalia, and composition.
-3. Synthesize the shared visual language into an original Tale Style. Do not copy any one pin verbatim.
-4. If the short links still cannot be opened, ask for the images as attachments or canonical Pinterest pin URLs before declaring the style complete.
+## Tale Style visual system
 
-Unique references supplied so far:
-- https://pin.it/3VMm2nVbH
-- https://pin.it/1iepvwEN5
-- https://pin.it/2GTycAkvj
-- https://pin.it/5ZDkx2QCE
-- https://pin.it/1OFKZWizg
-- https://pin.it/2NUW6QLnv
-- https://pin.it/7lu2kJHU4
-- https://pin.it/3j2i204wY
-- https://pin.it/1Tk8NSKkQ
-- https://pin.it/6ghqXhrnN
-- https://pin.it/2hF0j2nHA
-- https://pin.it/3UjXA2W5f
-- https://pin.it/6pHWCT5Ly
-- https://pin.it/2QGATsgaG
+- Palette: warm ivory and ochre paper; charcoal and umber print; deep pine and blue-green; antique gold; sparing oxblood, cobalt, and plum accents.
+- Paper and print: visible grain, worn edges, double rules, fine cross-hatched engravings, pen stipple, and restrained hand-tinting. Use aged paper without making small text muddy.
+- Page design: packed broadsheet hierarchy with a strong masthead, oversized lead headline, one large engraved illustration, narrow newspaper columns, brief news boxes, sidebars, tiny classifieds, section markers, captions, and a compact footer. Vary column widths and headline scale. Use the full sheet and keep marginal details purposeful.
+- Manuscript ornament: illuminated initials, small gilded stars, floral vines, curling borders, medallions, and occasional bestiary or astronomy motifs. Keep ornaments around content and in margins so Russian text remains clear.
+- Diagrams and illustrations: original city and sky maps, route marks, botanical plates, potion apparatus, architectural line drawings, and tiny annotated vignettes. Combine medieval manuscript color with old newspaper engraving and playful illustrated-broadsheet annotations.
+- Typography: expressive Cyrillic blackletter for the main brand and headline; high-contrast Cormorant Garamond for section heads, decks, and display phrases; readable PT Serif for body copy, captions, and small notes. Use actual licensed font files with Cyrillic, punctuation, and accents. Do not rely on Latin-only faux-Gothic fallbacks.
+- Originality: synthesize common traits without copying a pin's exact masthead, page, insignia, characters, or franchise-specific setting. Keep Lumos Veritas's fictional people, places, seals, and stories original.
 
-## Non-negotiable editorial and deliverable requirements
+## Editorial and deliverable requirements
 
-- Deliver two distinct images for each wizard issue: a cover PNG and a complete, single-page newspaper PNG containing many magical-world articles.
-- The website must display the newspaper page as an image, with a way to open or download the full-size PNG. Do not substitute ordinary HTML article cards for that page.
-- Compose a dense front page. Use the whole sheet for varied articles, illustrations, captions, columns, side notes, ornamental rules, callouts, and marginal details. Do not leave large empty regions.
+- Deliver two distinct PNGs for each wizard issue: a cover and a complete, single-page newspaper page with many magical-world articles.
+- The website must display the newspaper page as an image and offer open/download links for both full-size PNGs. Do not replace the newspaper page with ordinary HTML article cards.
+- Compose a dense front page with varied articles, illustrations, captions, columns, side notes, ornamental rules, callouts, marginal details, diagrams, and classifieds. Avoid large blank areas.
 - Give every quoted wizard a made-up first and last name. Keep the world and people original.
-- Never add labels such as “Вымышленная история”, fiction disclaimers, or standalone editorial notes.
-- Use ChatGPT ImageGen for UI illustrations and visual assets. Never use Creative Claw.
-- Preserve readable Russian text. Generate illustrations with ImageGen; set article copy with a real typesetting/layout tool so Cyrillic remains exact.
-- Avoid sparse default web-page layouts and generic default-font treatments. The delivered page should read as a designed, illustrated newspaper front page.
+- Never add “Вымышленная история”, fiction disclaimers, or standalone editorial notes.
+- Use ChatGPT ImageGen for original illustrations and UI visual assets. Do not use Creative Claw.
+- Generate illustration separately from text. Typeset article copy with a real layout renderer so Russian text remains exact and legible.
+- Use three packaged Cyrillic font roles: Ruslan Display for headlines; Cormorant Garamond for section heads and decks; PT Serif for body and captions. Fonts and their SIL Open Font License files live in assets/fonts.
+- Keep newspaper pages at 1600 × 2200 px. Render covers and newspaper HTML through the site renderer, wait for packaged fonts and images to load, and inspect complete images for clipping, legibility, density, and hierarchy.
+- Verify that the site displays and links to the cover PNG and full newspaper PNG separately.
 
-## Cyrillic typography system
+## Per-generation sequence
 
-Create three coordinated Cyrillic typefaces/font assets for:
-1. Main headlines: expressive medieval display lettering.
-2. Decks and section heads: a complementary ornamental face with a distinct rhythm.
-3. Article text and captions: highly legible Cyrillic book serif.
-
-These are three typefaces, not merely three CSS sizes. Verify Cyrillic glyph coverage, accents, punctuation, and readability at the final PNG size. Package the selected/created font assets with the project and record their license. Do not silently fall back to an unrelated Latin-only font.
-
-## Generation and review sequence
-
-1. Read this skill and inspect all available reference images before each Tale Style generation.
-2. Build a small visual specification from the references before writing image prompts or laying out pages.
-3. Create original illustrations and decorative assets with ChatGPT ImageGen.
-4. Typeset the page as a tightly composed, image-rich single sheet with the three Cyrillic font roles.
-5. Inspect the complete page at its actual output dimensions. Check that the page is filled, article hierarchy is varied, every line is legible, and no content is clipped or stranded in a large blank field.
-6. Verify that the site links to the cover PNG and full newspaper PNG separately.
-
-Until reference-review status is resolved, do not call a generated result “Tale Style” or claim it follows the Pinterest references.
+1. Read this skill and review the available reference images.
+2. Apply the visual system above; write a short issue-specific visual and editorial plan.
+3. Create original illustration assets with ChatGPT ImageGen.
+4. Typeset Russian copy and page details in the real renderer using the packaged fonts.
+5. Inspect the finished cover and page at actual output dimensions; correct clipping, unreadable lines, weak hierarchy, and empty fields.
+6. Verify the published site includes both full-size PNGs and working download links.

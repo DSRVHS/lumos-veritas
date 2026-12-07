@@ -46,16 +46,20 @@ jobs:
         run: |
           npm install --no-save playwright@1.56.1
           npx playwright install --with-deps chromium
-      - name: Render magical newspaper pages
+      - name: Render magical covers and newspaper pages
         run: node .github/scripts/render-newspapers.mjs public/archive
       - name: Check published files
         run: |
           test -s public/archive/2026/12/05/index.html
           test -s public/archive/2026/12/05/muggle/index.html
+          test -s public/archive/2026/12/05/wizard/cover.html
+          test -s public/archive/2026/12/05/wizard/newspaper.html
           test -s public/archive/2026/12/05/wizard/cover.png
           test -s public/archive/2026/12/05/wizard/newspaper.png
           test -s public/archive/2026/12/06/index.html
           test -s public/archive/2026/12/06/muggle/index.html
+          test -s public/archive/2026/12/06/wizard/cover.html
+          test -s public/archive/2026/12/06/wizard/newspaper.html
           test -s public/archive/2026/12/06/wizard/cover.png
           test -s public/archive/2026/12/06/wizard/newspaper.png
       - name: Upload Pages artifact
@@ -65,7 +69,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v5
-      - name: Verify published site and newspaper PNGs
+      - name: Verify published site and wizard PNGs
         env:
           LUMOS_SITE_URL: https://dsrvhs.github.io/lumos-veritas
         run: |
@@ -76,8 +80,10 @@ jobs:
           grep -q 'Заметки профессора Бэкдора' /tmp/lumos-muggle.html
           ! grep -q 'Редакционная заметка' /tmp/lumos-muggle.html
           for issue in 05 06; do
-            image="/tmp/lumos-newspaper-$issue.png"
-            curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors --max-time 20 "$LUMOS_SITE_URL/archive/2026/12/$issue/wizard/newspaper.png" -o "$image"
-            test -s "$image"
-            file --brief --mime-type "$image" | grep -qx 'image/png'
+            for kind in cover newspaper; do
+              image="/tmp/lumos-$kind-$issue.png"
+              curl --fail --silent --show-error --retry 12 --retry-delay 5 --retry-all-errors --max-time 20 "$LUMOS_SITE_URL/archive/2026/12/$issue/wizard/$kind.png" -o "$image"
+              test -s "$image"
+              file --brief --mime-type "$image" | grep -qx 'image/png'
+            done
           done
