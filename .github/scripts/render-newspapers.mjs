@@ -50,15 +50,19 @@ try {
       await document.fonts.ready;
       await Promise.all([...document.images].map(img => img.decode().catch(() => {})));
     });
-    const result = await page.evaluate(() => {
+    const result = await page.evaluate(async () => {
       const expectedFonts = ["RuslanDisplay", "Cormorant", "PTSerif"];
-      const fonts = Object.fromEntries(expectedFonts.map(name => [name, document.fonts.check('16px "' + name + '"')]));
+      const fonts = Object.fromEntries(await Promise.all(expectedFonts.map(async name => {
+        const faces = await document.fonts.load('16px "' + name + '"', "Газета");
+        const checked = document.fonts.check('16px "' + name + '"', "Газета");
+        return [name, { loaded: faces.length > 0 && faces.every(face => face.status === "loaded") && checked, faces: faces.map(face => face.status) }];
+      })));
       const brokenImages = [...document.images].filter(img => !img.complete || img.naturalWidth === 0).map(img => img.src);
       const contentBottom = Math.max(...[...document.querySelectorAll(".lead,.briefs,.news-grid,.ticker,.headline")].map(el => el.getBoundingClientRect().bottom));
       return { width: document.documentElement.scrollWidth, height: document.documentElement.scrollHeight, fonts, brokenImages, contentBottom };
     });
     if (result.width !== 1600 || result.height !== 2200) throw new Error(file + " имеет размер " + result.width + "×" + result.height + " вместо 1600×2200.");
-    if (Object.values(result.fonts).some(loaded => !loaded)) throw new Error(file + " не загрузил все три кириллические гарнитуры.");
+    if (Object.values(result.fonts).some(font => !font.loaded)) throw new Error(file + " не загрузил все три кириллические гарнитуры: " + JSON.stringify(result.fonts));
     if (result.brokenImages.length) throw new Error(file + " содержит недоступные иллюстрации: " + result.brokenImages.join(", "));
     if (result.contentBottom > 2140) throw new Error(file + " переполнен по высоте: основной блок заканчивается на " + Math.round(result.contentBottom) + "px.");
     const kind = path.basename(file, ".html");
