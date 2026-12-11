@@ -24,7 +24,8 @@ On 2026-12-07, visually reviewed the 42 JPGs the user supplied from the 14 uniqu
 ## Editorial and deliverable requirements
 
 - Deliver two distinct PNGs for each wizard issue: a cover and a complete, single-page newspaper page with many magical-world articles.
-- The website must display the newspaper page as an image and offer open/download links for both full-size PNGs. Do not replace the newspaper page with ordinary HTML article cards.
+- The website must display both PNG pages inline as read-only images. Do not add download buttons, download links, links that open the PNG separately, or other export controls.
+- Do not replace the newspaper page with ordinary HTML article cards. HTML is only the typesetting source used to render the finished newspaper PNG.
 - Compose a dense front page with varied articles, illustrations, captions, columns, side notes, ornamental rules, callouts, marginal details, diagrams, and classifieds. Avoid large blank areas.
 - Give every quoted wizard a made-up first and last name. Keep the world and people original.
 - Never add “Вымышленная история”, fiction disclaimers, or standalone editorial notes.
@@ -32,7 +33,7 @@ On 2026-12-07, visually reviewed the 42 JPGs the user supplied from the 14 uniqu
 - Generate illustration separately from text. Typeset article copy with a real layout renderer so Russian text remains exact and legible.
 - Use three packaged Cyrillic font roles: Ruslan Display for headlines; Cormorant Garamond for section heads and decks; PT Serif for body and captions. Fonts and their SIL Open Font License files live in assets/fonts.
 - Keep newspaper pages at 1600 × 2200 px. Render covers and newspaper HTML through the site renderer, wait for packaged fonts and images to load, and inspect complete images for clipping, legibility, density, and hierarchy.
-- Verify that the site displays and links to the cover PNG and full newspaper PNG separately.
+- Verify that the site displays both PNGs inline as read-only images, with no download, open-image, or export controls.
 
 ## Per-generation sequence
 
@@ -41,4 +42,4 @@ On 2026-12-07, visually reviewed the 42 JPGs the user supplied from the 14 uniqu
 3. Create original illustration assets with ChatGPT ImageGen.
 4. Typeset Russian copy and page details in the real renderer using the packaged fonts.
 5. Inspect the finished cover and page at actual output dimensions; correct clipping, unreadable lines, weak hierarchy, and empty fields.
-6. Verify the published site includes both full-size PNGs and working download links.
+6. Verify the published site displays both full-size PNGs inline and read-only, with no download or open-image controls.

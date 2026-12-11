@@ -4,6 +4,32 @@
   "timezone": "Europe/Moscow",
   "issues": [
     {
+      "date": "2026-12-08",
+      "title": "Выпуск от 8 декабря 2026 года",
+      "muggle": true,
+      "wizard": true,
+      "partial": false,
+      "status": "published",
+      "path": "archive/2026/12/08/",
+      "muggle_path": "archive/2026/12/08/muggle/",
+      "wizard_path": "archive/2026/12/08/wizard/",
+      "cover": "archive/2026/12/08/wizard/cover.png",
+      "newspaper": "archive/2026/12/08/wizard/newspaper.png"
+    },
+    {
+      "date": "2026-12-07",
+      "title": "Выпуск от 7 декабря 2026 года",
+      "muggle": true,
+      "wizard": true,
+      "partial": false,
+      "status": "published",
+      "path": "archive/2026/12/07/",
+      "muggle_path": "archive/2026/12/07/muggle/",
+      "wizard_path": "archive/2026/12/07/wizard/",
+      "cover": "archive/2026/12/07/wizard/cover.png",
+      "newspaper": "archive/2026/12/07/wizard/newspaper.png"
+    },
+    {
       "date": "2026-12-06",
       "title": "Выпуск от 6 декабря 2026 года",
       "muggle": true,
